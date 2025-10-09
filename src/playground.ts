@@ -1,15 +1,5 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-import { db } from "./server/db.js";
+import {Account} from "./lib/account";
 
+const acc = new Account("92eSP3FngVTLLYBVtQ8uul8hIehscPp4LJOYIQzwpK0");
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-await db.user.create({      
-    data: {
-        email: "vedant@clerk.com",
-        firstName: "Vedant",
-        lastName: "Vyas",
-    }
-})
-
-console.log("User created")
-
+await acc.syncEmails();

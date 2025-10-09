@@ -1,14 +1,12 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { db } from "@/server/db";
 
+  import { db } from "@/server/db";
 
 export const POST = async (req: Request) => {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-  const { data } = await req.json();
+  const payload = await req.json();
+  const data = payload.data; // 👈 Clerk webhook has { data, type, object }
+
   console.log("data-webhook", data);
-  
+
   const emailAddress = data.email_addresses?.[0]?.email_address;
   const firstName = data.first_name;
   const lastName = data.last_name;
@@ -22,17 +20,15 @@ export const POST = async (req: Request) => {
 
   const user = await db.user.create({
     data: {
-      id: id,
+      id : id, // 👈 safer than overwriting your primary key
       email: emailAddress,
-      firstName: firstName,
-      lastName: lastName,
-      imageUrl: imageUrl,
+      firstName,
+      lastName,
+      imageUrl,
     },
   });
 
   console.log("User created", user);
 
-  return new Response("webhook-recivied", {
-    status: 200,
-  });
+  return new Response("webhook-received", { status: 200 });
 };

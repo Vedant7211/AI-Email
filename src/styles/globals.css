@@ -123,3 +123,14 @@
     @apply bg-background text-foreground;
   }
 }
+
+
+.tiptap.ProseMirror {
+  outline: none;
+}
+
+.is-active {
+ border-radius: 4px;
+  background-color: #dadada;
+  padding: 0px 2px;
+}

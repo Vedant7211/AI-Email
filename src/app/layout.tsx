@@ -1,9 +1,11 @@
 import "@/styles/globals.css";
 import { type Metadata } from "next";
+import Kbar from "@/components/KBar";
 import {
   ClerkProvider,
 } from "@clerk/nextjs";
-
+import { ThemeProvider } from "@/components/theme-provider";  
+import { Toaster } from "sonner";
 import { Geist } from "next/font/google";
 
 import { TRPCReactProvider } from "@/trpc/react";
@@ -24,11 +26,22 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <ClerkProvider>
-    <html lang="en" className={`${geist.variable}`}>
-      <body>
-        <TRPCReactProvider>{children}</TRPCReactProvider>
-      </body>
-    </html>
+        <html lang="en" className={`${geist.variable}`} suppressHydrationWarning>
+          <body>
+                  <ThemeProvider attribute="class"
+                  defaultTheme="dark"
+                  enableSystem
+                  disableTransitionOnChange
+                  >
+
+            <TRPCReactProvider>
+              <Kbar>{children}</Kbar>
+              <Toaster />
+            </TRPCReactProvider>
+                  </ThemeProvider>
+
+          </body>
+        </html>
     </ClerkProvider>
   );
 }
